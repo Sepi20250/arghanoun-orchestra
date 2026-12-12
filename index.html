@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سامانه مدیریت ارکستر ارغنون</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#263750;--gold:#d8b56a;--text:#f2f4f8;--muted:#9aa9bd;--green:#4bc69a;--red:#f07878;--blue:#77aef7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--gold);color:#182033;font-weight:700}button.secondary{background:#263750;color:var(--text)}button.danger{background:#512d39;color:#ffc1c1}button.small{padding:6px 10px;font-size:12px}.muted{color:var(--muted)}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0,#243653 0,transparent 55%),var(--bg)}
+.login-card{width:min(440px,100%);background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 24px 80px #0006}
+.brand{text-align:center;margin-bottom:26px}.brand-mark{width:58px;height:58px;border:1px solid #806c43;color:var(--gold);border-radius:18px;display:grid;place-items:center;margin:auto auto 12px;font-size:28px}.brand h1{font-size:23px;margin:0}.brand p{margin:5px 0;color:var(--muted);font-size:12px;letter-spacing:1px}
+label{display:block;color:#c6d0df;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;background:#0d1728;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:90px;resize:vertical}.login-card button{width:100%;margin-top:18px}.hint{font-size:12px;line-height:1.9;background:#0d1728;border-radius:10px;padding:10px 12px;margin-top:16px;color:var(--muted)}
+.app{display:flex;min-height:100vh}.sidebar{width:250px;flex-shrink:0;background:#0e192a;border-left:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column}.sidebrand{display:flex;align-items:center;gap:10px;padding:0 8px 24px;border-bottom:1px solid var(--line)}.sidebrand .brand-mark{width:42px;height:42px;margin:0;border-radius:13px;font-size:21px}.sidebrand b{display:block}.sidebrand small{color:var(--muted);font-size:10px}.nav{padding-top:18px;display:grid;gap:6px}.nav button{background:transparent;color:#b8c5d6;text-align:right;font-weight:500}.nav button.active,.nav button:hover{background:#1b2b43;color:var(--gold)}.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}.main{flex:1;min-width:0;padding:26px clamp(15px,3vw,38px)}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.topbar h2{margin:0;font-size:22px}.userchip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:30px;font-size:13px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#314563;color:var(--gold);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:28px;font-weight:800;margin-top:8px}.stat .icon{float:left;color:var(--gold);font-size:20px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 13px}.section-title h3{margin:0;font-size:16px}.two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.list{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item b{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;background:#243b39;color:#8ce0bd}.pill.gold{background:#413722;color:#f0d18a}.pill.red{background:#472b35;color:#ffaaaa}.pill.blue{background:#243955;color:#a8cbff}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.toolbar input{max-width:280px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:right;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:500;background:#17243a}tr:last-child td{border-bottom:0}.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:13px}
+.modal-back{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:5}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.modal h3{margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.notice{border-right:3px solid var(--gold);padding:12px 14px;background:#17243a;border-radius:9px}.notice p{margin:7px 0 0;color:#c0cada;font-size:13px;white-space:pre-wrap}.notice small{color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{background:#243750;color:#cbd5e1}.tabs button.active{background:var(--gold);color:#182033}
+.toast{position:fixed;bottom:20px;left:20px;background:#203b35;border:1px solid #39745e;color:#b5f1d8;padding:11px 16px;border-radius:12px;z-index:9;box-shadow:0 10px 30px #0006}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.sidebar{width:215px}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px;position:sticky;top:0;z-index:3;border-left:0;border-bottom:1px solid var(--line)}.sidebrand{padding:0 5px 10px}.sidebrand .brand-mark{width:34px;height:34px}.nav{display:flex;overflow:auto;padding-top:9px}.nav button{white-space:nowrap;padding:8px 11px;font-size:12px}.sidebottom{display:none}.main{padding:18px 13px}.topbar{align-items:flex-start}.topbar h2{font-size:18px}.userchip{font-size:11px}.grid{gap:9px}.card{padding:13px}.stat .value{font-size:23px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+
+@media(max-width:650px){
+ .tablewrap{overflow:visible;border:0;background:transparent}
+ .tablewrap table{display:block;width:100%;min-width:0;border-collapse:separate}
+ .tablewrap thead{display:none}
+ .tablewrap tbody{display:grid;gap:10px}
+ .tablewrap tbody tr{display:block;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:7px 12px}
+ .tablewrap tbody td{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);text-align:left;min-width:0;overflow-wrap:anywhere}
+ .tablewrap tbody td:last-child{border-bottom:0}
+ .tablewrap tbody td:before{content:attr(data-label);color:var(--muted);font-size:12px;flex:0 0 34%;text-align:right}
+ .tablewrap tbody td[colspan]{display:block;text-align:center;border:0;padding:20px 8px}
+ .tablewrap tbody td[colspan]:before{content:none}
+ .tablewrap .actions{justify-content:flex-start}
+ .tablewrap select{max-width:62%;padding:8px}
+}
+
+</style></head>
+<body>
+<div id="login" class="login-wrap">
+ <div class="login-card">
+  <div class="brand"><div class="brand-mark">♫</div><h1>ارکستر ارغنون</h1><p>ORCHESTRA MANAGEMENT SYSTEM</p></div>
+  <form id="loginForm">
+   <label>نام کاربری</label><input id="username" autocomplete="username" required placeholder="نام کاربری خود را وارد کنید">
+   <label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" required placeholder="رمز عبور">
+   <button type="submit">ورود به سامانه</button>
+  </form>
+  <div class="hint">حساب آزمایشی مدیر: <b>admin</b><br>رمز عبور: <b>arghanoon123</b><br>این نسخه اطلاعات را فقط در همین مرورگر ذخیره می‌کند.</div>
+ </div>
+</div>
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <div class="sidebrand"><div class="brand-mark">♫</div><div><b>ارغنون</b><small>سامانه مدیریت ارکستر</small></div></div>
+  <nav class="nav" id="nav">
+   <button data-page="dashboard" class="active">▦ داشبورد</button>
+   <button data-page="members">♙ اعضا</button>
+   <button data-page="rehearsals">▣ تمرین‌ها</button>
+   <button data-page="attendance">✓ حضور و غیاب</button>
+   <button data-page="notices">⚑ اطلاعیه‌ها</button>
+  </nav>
+  <div class="sidebottom"><button class="secondary" style="width:100%" onclick="logout()">خروج از حساب</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><h2 id="pageTitle">داشبورد</h2><small class="muted" id="today"></small></div><div class="userchip"><div class="avatar" id="avatar">م</div><span id="who">مدیر سامانه</span></div></header>
+  <section id="content"></section>
+ </main>
+</div>
+<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<script>
+const KEY='arghanoon_oms_v1';
+const seed={
+ users:[{id:1,name:'مدیر ارکستر',username:'admin',password:'arghanoon123',instrument:'',section:'مدیریت',phone:'',role:'admin',active:true},{id:2,name:'سپهر جعفری',username:'sepehr',password:'12345678',instrument:'ویولن',section:'گروه زهی',phone:'',role:'member',active:true}],
+ rehearsals:[{id:1,date:new Date(Date.now()+((5-new Date().getDay()+7)%7||7)*86400000).toISOString().slice(0,10),start:'08:00',end:'14:00',place:'آموزشگاه ارغنون',description:'تمرین هفتگی ارکستر'}],
+ attendance:[],notices:[{id:1,title:'به سامانه ارغنون خوش آمدید',body:'برنامه تمرین‌ها و اطلاعیه‌های ارکستر از این بخش در دسترس خواهد بود.',date:new Date().toISOString(),audience:'همه اعضا'}]
+};
+let db=load(),current=null,page='dashboard';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){return structuredClone(seed)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(d){if(!d)return '—';return new Date(d+'T00:00:00').toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'})}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2400)}
+function isAdmin(){return current?.role==='admin'}
+function login(u,p){return db.users.find(x=>x.username===u&&x.password===p&&x.active)}
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();let u=login(document.getElementById('username').value.trim(),document.getElementById('password').value);if(!u){toast('نام کاربری یا رمز عبور اشتباه است.');return}current=u;document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('who').textContent=u.name;document.getElementById('avatar').textContent=u.name[0];document.getElementById('today').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});document.querySelector('.sidebottom').classList.toggle('hidden',!isAdmin());render()});
+function logout(){current=null;document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('password').value=''}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(!b)return;page=b.dataset.page;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));render()});
+
+function applyTableLabels(root=document){
+ root.querySelectorAll('.tablewrap table').forEach(table=>{
+  const labels=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  table.querySelectorAll('tbody tr').forEach(row=>{
+   [...row.cells].forEach((cell,index)=>{
+    if(!cell.hasAttribute('colspan')) cell.dataset.label=labels[index]||'';
+   });
+  });
+ });
+}
+
+function render(){let titles={dashboard:'داشبورد',members:'مدیریت اعضا',rehearsals:'برنامه تمرین‌ها',attendance:'حضور و غیاب',notices:'اطلاعیه‌ها'};document.getElementById('pageTitle').textContent=titles[page];let c=document.getElementById('content');if(page==='dashboard')c.innerHTML=dashboard();if(page==='members')c.innerHTML=members();if(page==='rehearsals')c.innerHTML=rehearsals();if(page==='attendance')c.innerHTML=attendance();if(page==='notices')c.innerHTML=notices();c.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.action,b.dataset.id)));applyTableLabels(c)}
+function dashboard(){let upcoming=db.rehearsals.filter(r=>r.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date))[0];let my=db.attendance.filter(a=>a.userId===current.id);let notices=db.notices.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);return `<div class="grid">
+<div class="card stat"><span class="icon">♙</span><div class="label">اعضای فعال</div><div class="value">${db.users.filter(u=>u.role==='member'&&u.active).length}</div></div>
+<div class="card stat"><span class="icon">▣</span><div class="label">جلسات ثبت‌شده</div><div class="value">${db.rehearsals.length}</div></div>
+<div class="card stat"><span class="icon">⚑</span><div class="label">اطلاعیه‌ها</div><div class="value">${db.notices.length}</div></div>
+<div class="card stat"><span class="icon">✓</span><div class="label">سوابق حضور من</div><div class="value">${my.filter(a=>a.status==='حاضر').length}</div></div></div>
+<div class="two"><div><div class="section-title"><h3>تمرین پیش رو</h3><span class="pill gold">برنامه ارکستر</span></div><div class="card">${upcoming?`<h3 style="margin:0 0 8px">${fmt(upcoming.date)}</h3><p class="muted">${esc(upcoming.start)} تا ${esc(upcoming.end)} · ${esc(upcoming.place)}</p><p>${esc(upcoming.description)}</p>`:'<div class="empty">تمرین آینده‌ای ثبت نشده است.</div>'}</div></div>
+<div><div class="section-title"><h3>آخرین اطلاعیه‌ها</h3></div><div class="card list">${notices.length?notices.map(n=>`<div><b>${esc(n.title)}</b><small>${fmt(n.date.slice(0,10))}</small></div>`).join(''):'<div class="empty">اطلاعیه‌ای وجود ندارد.</div>'}</div></div></div>`}
+function members(){if(!isAdmin())return '<div class="card empty">این بخش فقط برای مدیر سامانه قابل دسترسی است.</div>';return `<div class="toolbar"><input id="memberSearch" placeholder="جست‌وجوی نام یا ساز..." oninput="filterMembers()"><button onclick="memberModal()">＋ افزودن عضو</button></div><div class="tablewrap"><table><thead><tr><th>نام</th><th>نام کاربری</th><th>ساز / گروه</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="memberRows">${memberRows()}</tbody></table></div>`}
+function memberRows(){return db.users.map(u=>`<tr data-search="${esc((u.name+' '+u.instrument+' '+u.section).toLowerCase())}"><td>${esc(u.name)}</td><td>${esc(u.username)}</td><td>${esc(u.instrument||'—')} / ${esc(u.section||'—')}</td><td>${u.role==='admin'?'مدیر':'نوازنده'}</td><td><span class="pill ${u.active?'':'red'}">${u.active?'فعال':'غیرفعال'}</span></td><td><div class="actions"><button class="small secondary" data-action="edit-member" data-id="${u.id}">ویرایش</button><button class="small danger" data-action="delete-member" data-id="${u.id}">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">عضوی ثبت نشده است.</td></tr>'}
+function filterMembers(){let q=document.getElementById('memberSearch').value.toLowerCase();document.querySelectorAll('#memberRows tr').forEach(r=>r.style.display=r.dataset.search?.includes(q)?'':'none')}
+function rehearsals(){let arr=db.rehearsals.slice().sort((a,b)=>a.date.localeCompare(b.date));return `<div class="toolbar"><span class="muted">جلسات تمرین ارکستر</span>${isAdmin()?'<button onclick="rehearsalModal()">＋ ثبت تمرین جدید</button>':''}</div><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>ساعت</th><th>محل</th><th>توضیحات</th>${isAdmin()?'<th>عملیات</th>':''}</tr></thead><tbody>${arr.map(r=>`<tr><td>${fmt(r.date)}</td><td>${esc(r.start)} تا ${esc(r.end)}</td><td>${esc(r.place)}</td><td>${esc(r.description)}</td>${isAdmin()?`<td><div class="actions"><button class="small secondary" data-action="edit-rehearsal" data-id="${r.id}">ویرایش</button><button class="small danger" data-action="delete-rehearsal" data-id="${r.id}">حذف</button></div></td>`:''}</tr>`).join('')||`<tr><td colspan="5" class="empty">هنوز تمرینی ثبت نشده است.</td></tr>`}</tbody></table></div>`}
+function attendance(){let sessions=db.rehearsals.slice().sort((a,b)=>b.date.localeCompare(a.date));let selected=sessions[0];return `<div class="toolbar"><div class="tabs">${sessions.map((r,i)=>`<button class="${i===0?'active':''}" onclick="showAttendance(${r.id},this)">${fmt(r.date)}</button>`).join('')}</div>${isAdmin()?'<span class="muted">ثبت وضعیت اعضا برای هر جلسه</span>':''}</div><div id="attendanceArea">${selected?attendanceTable(selected.id):'<div class="card empty">برای ثبت حضور و غیاب ابتدا یک تمرین ثبت کنید.</div>'}</div>`}
+function attendanceTable(id){let r=db.rehearsals.find(x=>x.id===id);if(!r)return '';let users=db.users.filter(u=>u.role==='member'&&(isAdmin()||u.id===current.id));return `<div class="card"><h3 style="margin-top:0">${fmt(r.date)} <small class="muted">· ${esc(r.start)}</small></h3><div class="tablewrap"><table><thead><tr><th>نوازنده</th><th>ساز</th><th>وضعیت حضور</th>${isAdmin()?'<th>ذخیره</th>':''}</tr></thead><tbody>${users.map(u=>{let a=db.attendance.find(x=>x.userId===u.id&&x.rehearsalId===id);return `<tr><td>${esc(u.name)}</td><td>${esc(u.instrument||'—')}</td><td>${isAdmin()?`<select id="att-${u.id}">${['ثبت‌نشده','حاضر','غایب','با تأخیر','غیبت موجه'].map(s=>`<option ${((a?.status||'ثبت‌نشده')===s)?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="pill">${esc(a?.status||'ثبت‌نشده')}</span>`}</td>${isAdmin()?`<td><button class="small" onclick="saveAttendance(${id},${u.id})">ثبت</button></td>`:''}</tr>`}).join('')}</tbody></table></div></div>`}
+function showAttendance(id,btn){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('attendanceArea').innerHTML=attendanceTable(id);applyTableLabels(document.getElementById('attendanceArea'))}
+function saveAttendance(rid,uid){let status=document.getElementById('att-'+uid).value;let a=db.attendance.find(x=>x.rehearsalId===rid&&x.userId===uid);if(a)a.status=status;else db.attendance.push({rehearsalId:rid,userId:uid,status});save();toast('وضعیت حضور ثبت شد.')}
+function notices(){let arr=db.notices.slice().sort((a,b)=>b.date.localeCompare(a.date));return `${isAdmin()?'<div class="toolbar"><span class="muted">اطلاعیه‌های ارکستر</span><button onclick="noticeModal()">＋ انتشار اطلاعیه</button></div>':'<div class="section-title"><h3>اطلاعیه‌های ارکستر</h3></div>'}<div class="list">${arr.map(n=>`<div class="card notice"><div class="item" style="padding-top:0"><b>${esc(n.title)}</b><small>${fmt(n.date.slice(0,10))} · ${esc(n.audience)}</small>${isAdmin()?`<button class="small danger" data-action="delete-notice" data-id="${n.id}">حذف</button>`:''}</div><p>${esc(n.body)}</p></div>`).join('')||'<div class="card empty">اطلاعیه‌ای منتشر نشده است.</div>'}</div>`}
+function modal(title,body,submit){document.getElementById('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>${title}</h3>${body}<div class="modal-actions"><button class="secondary" onclick="closeModal()">انصراف</button><button id="modalSave">${submit||'ذخیره'}</button></div></div></div>`}
+function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+function memberModal(id){let u=db.users.find(x=>x.id===Number(id))||{};modal(id?'ویرایش عضو':'افزودن عضو',`<form id="memberForm" class="formgrid"><div class="full"><label>نام و نام خانوادگی</label><input name="name" required value="${esc(u.name||'')}"></div><div><label>نام کاربری</label><input name="username" required value="${esc(u.username||'')}"></div><div><label>رمز عبور ${id?'(برای حفظ رمز خالی بگذارید)':''}</label><input name="password" type="password" ${id?'':'required'}></div><div><label>ساز</label><input name="instrument" value="${esc(u.instrument||'')}" placeholder="مثلاً ویولن"></div><div><label>گروه سازی</label><input name="section" value="${esc(u.section||'')}" placeholder="مثلاً گروه زهی"></div><div><label>شماره تماس</label><input name="phone" value="${esc(u.phone||'')}"></div><div><label>نقش</label><select name="role"><option value="member" ${u.role!=='admin'?'selected':''}>نوازنده</option><option value="admin" ${u.role==='admin'?'selected':''}>مدیر</option></select></div><div class="full"><label><input style="width:auto" type="checkbox" name="active" ${u.active===false?'':'checked'}> حساب فعال باشد</label></div></form>`, 'ذخیره عضو');document.getElementById('modalSave').onclick=()=>{let f=document.getElementById('memberForm');if(!f.reportValidity())return;let d=Object.fromEntries(new FormData(f));if(db.users.some(x=>x.username===d.username&&x.id!==Number(id))){toast('این نام کاربری قبلاً استفاده شده است.');return}if(id){Object.assign(u,{...d,active:f.active.checked,role:d.role});if(d.password)u.password=d.password;else delete u.password}else{db.users.push({id:Date.now(),...d,active:f.active.checked,password:d.password})}save();closeModal();render();toast('اطلاعات عضو ذخیره شد.')}}
+function rehearsalModal(id){let r=db.rehearsals.find(x=>x.id===Number(id))||{};modal(id?'ویرایش تمرین':'ثبت تمرین جدید',`<form id="rForm" class="formgrid"><div><label>تاریخ</label><input name="date" type="date" required value="${r.date||''}"></div><div><label>محل تمرین</label><input name="place" required value="${esc(r.place||'آموزشگاه ارغنون')}"></div><div><label>ساعت شروع</label><input name="start" type="time" required value="${r.start||'08:00'}"></div><div><label>ساعت پایان</label><input name="end" type="time" required value="${r.end||'14:00'}"></div><div class="full"><label>توضیحات</label><textarea name="description">${esc(r.description||'')}</textarea></div></form>`,'ذخیره تمرین');document.getElementById('modalSave').onclick=()=>{let f=document.getElementById('rForm');if(!f.reportValidity())return;let d=Object.fromEntries(new FormData(f));if(id)Object.assign(r,d);else db.rehearsals.push({id:Date.now(),...d});save();closeModal();render();toast('برنامه تمرین ذخیره شد.')}}
+function noticeModal(){modal('انتشار اطلاعیه',`<form id="nForm"><label>عنوان اطلاعیه</label><input name="title" required><label>متن اطلاعیه</label><textarea name="body" required></textarea><label>مخاطبان</label><select name="audience"><option>همه اعضا</option>${[...new Set(db.users.filter(u=>u.role==='member').map(u=>u.section).filter(Boolean))].map(s=>`<option>${esc(s)}</option>`).join('')}</select></form>`,'انتشار');document.getElementById('modalSave').onclick=()=>{let f=document.getElementById('nForm');if(!f.reportValidity())return;db.notices.push({id:Date.now(),...Object.fromEntries(new FormData(f)),date:new Date().toISOString()});save();closeModal();render();toast('اطلاعیه منتشر شد.')}}
+function action(a,id){let n=Number(id);if(a==='edit-member')memberModal(n);if(a==='delete-member'){if(confirm('عضو حذف شود؟')){db.users=db.users.filter(x=>x.id!==n);db.attendance=db.attendance.filter(x=>x.userId!==n);save();render()}}if(a==='edit-rehearsal')rehearsalModal(n);if(a==='delete-rehearsal'){if(confirm('تمرین حذف شود؟ سوابق حضور آن نیز حذف می‌شود.')){db.rehearsals=db.rehearsals.filter(x=>x.id!==n);db.attendance=db.attendance.filter(x=>x.rehearsalId!==n);save();render()}}if(a==='delete-notice'&&confirm('اطلاعیه حذف شود؟')){db.notices=db.notices.filter(x=>x.id!==n);save();render()}}
+</script></body></html>
