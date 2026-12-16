@@ -1,0 +1,2065 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>سامانه مدیریت ارکستر ارغنون</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #0b1220;
+            --panel: #121d30;
+            --panel2: #18263c;
+            --line: #263750;
+            --gold: #d8b56a;
+            --text: #f2f4f8;
+            --muted: #9aa9bd;
+            --green: #4bc69a;
+            --red: #f07878;
+            --blue: #77aef7
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Vazirmatn, Tahoma, sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 15px;
+            background: var(--gold);
+            color: #182033;
+            font-weight: 700
+        }
+
+        button.secondary {
+            background: #263750;
+            color: var(--text)
+        }
+
+        button.danger {
+            background: #512d39;
+            color: #ffc1c1
+        }
+
+        button.small {
+            padding: 6px 10px;
+            font-size: 12px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .login-wrap {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 22px;
+            background: radial-gradient(ellipse at 50% 0, #243653 0, transparent 55%), var(--bg)
+        }
+
+        .login-card {
+            width: min(440px, 100%);
+            background: rgba(18, 29, 48, .96);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 24px 80px #0006
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 26px
+        }
+
+        .brand-mark {
+            width: 58px;
+            height: 58px;
+            border: 1px solid #806c43;
+            color: var(--gold);
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            margin: auto auto 12px;
+            font-size: 28px
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            margin: 0
+        }
+
+        .brand p {
+            margin: 5px 0;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1px
+        }
+
+        label {
+            display: block;
+            color: #c6d0df;
+            font-size: 13px;
+            margin: 12px 0 6px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            background: #0d1728;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--text);
+            padding: 11px 12px;
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold)
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical
+        }
+
+        .login-card button {
+            width: 100%;
+            margin-top: 18px
+        }
+
+        .hint {
+            font-size: 12px;
+            line-height: 1.9;
+            background: #0d1728;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 16px;
+            color: var(--muted)
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            background: #0e192a;
+            border-left: 1px solid var(--line);
+            padding: 22px 15px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .sidebrand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 24px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .sidebrand .brand-mark {
+            width: 42px;
+            height: 42px;
+            margin: 0;
+            border-radius: 13px;
+            font-size: 21px
+        }
+
+        .sidebrand b {
+            display: block
+        }
+
+        .sidebrand small {
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .nav {
+            padding-top: 18px;
+            display: grid;
+            gap: 6px
+        }
+
+        .nav button {
+            background: transparent;
+            color: #b8c5d6;
+            text-align: right;
+            font-weight: 500
+        }
+
+        .nav button.active,
+        .nav button:hover {
+            background: #1b2b43;
+            color: var(--gold)
+        }
+
+        .sidebottom {
+            margin-top: auto;
+            border-top: 1px solid var(--line);
+            padding-top: 14px
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 26px clamp(15px, 3vw, 38px)
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 26px
+        }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 22px
+        }
+
+        .userchip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 13px
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #314563;
+            color: var(--gold);
+            font-weight: 800
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            min-width: 0
+        }
+
+        .stat .label {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .stat .value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 8px
+        }
+
+        .stat .icon {
+            float: left;
+            color: var(--gold);
+            font-size: 20px
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 26px 0 13px
+        }
+
+        .section-title h3 {
+            margin: 0;
+            font-size: 16px
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 14px
+        }
+
+        .list {
+            display: grid;
+            gap: 10px
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .item:last-child {
+            border: 0
+        }
+
+        .item b {
+            font-size: 13px
+        }
+
+        .item small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 3px
+        }
+
+        .pill {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 4px 9px;
+            font-size: 11px;
+            background: #243b39;
+            color: #8ce0bd
+        }
+
+        .pill.gold {
+            background: #413722;
+            color: #f0d18a
+        }
+
+        .pill.red {
+            background: #472b35;
+            color: #ffaaaa
+        }
+
+        .pill.blue {
+            background: #243955;
+            color: #a8cbff
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 14px
+        }
+
+        .toolbar input {
+            max-width: 280px
+        }
+
+        .tablewrap {
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--panel)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px
+        }
+
+        th,
+        td {
+            text-align: right;
+            padding: 13px 15px;
+            border-bottom: 1px solid var(--line);
+            font-size: 13px
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 500;
+            background: #17243a
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 35px 10px;
+            font-size: 13px
+        }
+
+        .modal-back {
+            position: fixed;
+            inset: 0;
+            background: #0009;
+            display: grid;
+            place-items: center;
+            padding: 16px;
+            z-index: 5
+        }
+
+        .modal {
+            width: min(540px, 100%);
+            max-height: 90vh;
+            overflow: auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 22px
+        }
+
+        .modal h3 {
+            margin: 0 0 14px
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 12px
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 18px
+        }
+
+        .notice {
+            border-right: 3px solid var(--gold);
+            padding: 12px 14px;
+            background: #17243a;
+            border-radius: 9px
+        }
+
+        .notice p {
+            margin: 7px 0 0;
+            color: #c0cada;
+            font-size: 13px;
+            white-space: pre-wrap
+        }
+
+        .notice small {
+            color: var(--muted)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .tabs button {
+            background: #243750;
+            color: #cbd5e1
+        }
+
+        .tabs button.active {
+            background: var(--gold);
+            color: #182033
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #203b35;
+            border: 1px solid #39745e;
+            color: #b5f1d8;
+            padding: 11px 16px;
+            border-radius: 12px;
+            z-index: 9;
+            box-shadow: 0 10px 30px #0006
+        }
+
+        @media(max-width:900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .two {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                width: 215px
+            }
+        }
+
+        @media(max-width:650px) {
+            .app {
+                display: block
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 12px;
+                position: sticky;
+                top: 0;
+                z-index: 3;
+                border-left: 0;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .sidebrand {
+                padding: 0 5px 10px
+            }
+
+            .sidebrand .brand-mark {
+                width: 34px;
+                height: 34px
+            }
+
+            .nav {
+                display: flex;
+                overflow: auto;
+                padding-top: 9px
+            }
+
+            .nav button {
+                white-space: nowrap;
+                padding: 8px 11px;
+                font-size: 12px
+            }
+
+            .sidebottom {
+                display: block;
+                margin-top: 12px;
+            }
+
+            .main {
+                padding: 18px 13px
+            }
+
+            .topbar {
+                align-items: flex-start
+            }
+
+            .topbar h2 {
+                font-size: 18px
+            }
+
+            .userchip {
+                font-size: 11px
+            }
+
+            .grid {
+                gap: 9px
+            }
+
+            .card {
+                padding: 13px
+            }
+
+            .stat .value {
+                font-size: 23px
+            }
+
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .full {
+                grid-column: auto
+            }
+        }
+
+        @media(max-width:650px) {
+            .tablewrap {
+                overflow: visible;
+                border: 0;
+                background: transparent
+            }
+
+            .tablewrap table {
+                display: block;
+                width: 100%;
+                min-width: 0;
+                border-collapse: separate
+            }
+
+            .tablewrap thead {
+                display: none
+            }
+
+            .tablewrap tbody {
+                display: grid;
+                gap: 10px
+            }
+
+            .tablewrap tbody tr {
+                display: block;
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: 13px;
+                padding: 7px 12px
+            }
+
+            .tablewrap tbody td {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 9px 0;
+                border-bottom: 1px solid var(--line);
+                text-align: left;
+                min-width: 0;
+                overflow-wrap: anywhere
+            }
+
+            .tablewrap tbody td:last-child {
+                border-bottom: 0
+            }
+
+            .tablewrap tbody td:before {
+                content: attr(data-label);
+                color: var(--muted);
+                font-size: 12px;
+                flex: 0 0 34%;
+                text-align: right
+            }
+
+            .tablewrap tbody td[colspan] {
+                display: block;
+                text-align: center;
+                border: 0;
+                padding: 20px 8px
+            }
+
+            .tablewrap tbody td[colspan]:before {
+                content: none
+            }
+
+            .tablewrap .actions {
+                justify-content: flex-start
+            }
+
+            .tablewrap select {
+                max-width: 62%;
+                padding: 8px
+            }
+        }
+
+        /* اصلاح نمایش جدول تقویم شمسی */
+        .datepicker-plot-area table {
+            width: 100% !important;
+            min-width: 0 !important;
+            table-layout: fixed !important;
+        }
+
+        .datepicker-plot-area th,
+        .datepicker-plot-area td {
+            padding: 5px 0 !important;
+            text-align: center !important;
+            border: 0 !important;
+        }
+
+        .datepicker-plot-area {
+            width: 280px !important;
+            font-family: Vazirmatn, Tahoma, sans-serif !important;
+        }
+
+        /* تم یکپارچه تقویم ارغنون */
+        .datepicker-plot-area {
+            background: #121d30 !important;
+            color: #ffffff !important;
+            border: 1px solid #d8b56a !important;
+            border-radius: 14px !important;
+            box-shadow: 0 12px 35px #0008 !important;
+            font-family: Vazirmatn, Tahoma, sans-serif !important;
+        }
+
+        /* سربرگ ماه */
+        .datepicker-plot-area .datepicker-navigator {
+            background: #18263c !important;
+        }
+
+        .datepicker-plot-area .datepicker-navigator * {
+            color: #ffd700 !important;
+            opacity: 1 !important;
+        }
+
+        /* حروف روزهای هفته: ش، ی، د، س، چ، پ، ج */
+        .datepicker-plot-area .datepicker-day-view .header-row-cell {
+            color: #ffd700 !important;
+            font-weight: 900 !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+
+        /* اعداد روزها */
+        .datepicker-plot-area .table-days td span {
+            color: #f2f4f8 !important;
+            opacity: 1 !important;
+        }
+
+        .datepicker-plot-area .table-days td span:hover {
+            background: #263750 !important;
+            color: #ffd700 !important;
+        }
+
+        .datepicker-plot-area .table-days td span.selected {
+            background: #d8b56a !important;
+            color: #182033 !important;
+        }
+
+        /* قسمت پایین تقویم و دکمه‌ها */
+        .datepicker-plot-area .toolbox,
+        .datepicker-plot-area .datepicker-footer {
+            background: #18263c !important;
+        }
+
+        .datepicker-plot-area .toolbox button,
+        .datepicker-plot-area .toolbox .pwt-btn,
+        .datepicker-plot-area .datepicker-footer button,
+        .datepicker-plot-area .datepicker-footer .pwt-btn {
+            color: #ffd700 !important;
+            background: #263750 !important;
+            border: 1px solid #ffd700 !important;
+            font-weight: 900 !important;
+            opacity: 1 !important;
+        }
+
+        .datepicker-plot-area .toolbox button *,
+        .datepicker-plot-area .datepicker-footer button * {
+            color: #ffd700 !important;
+            opacity: 1 !important;
+        }
+
+        .datepicker-plot-area .toolbox button:hover,
+        .datepicker-plot-area .datepicker-footer button:hover {
+            background: #ffd700 !important;
+            color: #182033 !important;
+        }
+
+        /* یکدست کردن پس‌زمینه روزهای تقویم */
+        .datepicker-plot-area .datepicker-day-view,
+        .datepicker-plot-area .datepicker-day-view .table-days,
+        .datepicker-plot-area .datepicker-day-view .table-days tbody,
+        .datepicker-plot-area .datepicker-day-view .table-days tr,
+        .datepicker-plot-area .datepicker-day-view .table-days td {
+            background-color: #121d30 !important;
+        }
+
+        /* پس‌زمینه خانه‌های تاریخ */
+        .datepicker-plot-area .datepicker-day-view .table-days td span {
+            background-color: transparent !important;
+        }
+
+        /* پس‌زمینه روز انتخاب‌شده */
+        .datepicker-plot-area .datepicker-day-view .table-days td span.selected {
+            background-color: #d8b56a !important;
+        }
+    </style>
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+</head>
+
+<body>
+    <div id="login" class="login-wrap">
+        <div class="login-card">
+            <div class="brand">
+                <div class="brand-mark">♫</div>
+                <h1>ارکستر ارغنون</h1>
+                <p>ORCHESTRA MANAGEMENT SYSTEM</p>
+            </div>
+            <form id="loginForm">
+                <label>نام کاربری</label><input id="username" autocomplete="username" required
+                    placeholder="نام کاربری خود را وارد کنید">
+                <label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" required
+                    placeholder="رمز عبور">
+                <button type="submit">ورود به سامانه</button>
+            </form>
+        </div>
+        <div id="app" class="app hidden">
+            <aside class="sidebar">
+                <div class="sidebrand">
+                    <div class="brand-mark">♫</div>
+                    <div><b>ارغنون</b><small>سامانه مدیریت ارکستر</small></div>
+                </div>
+                <nav class="nav" id="nav">
+                    <button data-page="dashboard" class="active">▦ داشبورد</button>
+                    <button data-page="members">♙ اعضا</button>
+                    <button data-page="rehearsals">▣ تمرین‌ها</button>
+                    <button data-page="attendance">✓ حضور و غیاب</button>
+                    <button data-page="notices">⚑ اطلاعیه‌ها</button>
+                </nav>
+                <div class="sidebottom"><button class="secondary" style="width:100%" onclick="logout()">خروج از
+                        حساب</button></div>
+            </aside>
+            <main class="main">
+                <header class="topbar">
+                    <div>
+                        <h2 id="pageTitle">داشبورد</h2><small class="muted" id="today"></small>
+                    </div>
+                    <div class="userchip">
+                        <div class="avatar" id="avatar">م</div><span id="who">مدیر سامانه</span>
+                    </div>
+                </header>
+                <section id="content"></section>
+            </main>
+        </div>
+        <div id="modalRoot"></div>
+        <div id="toast" class="toast hidden"></div>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script>
+            const SUPABASE_URL = 'https://rkibqlxkdabiksqheeuo.supabase.co';
+
+            const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_kuevVkytDE5B_vgZlYXYZQ_SQ-TKoTM';
+
+            const supabaseClient = window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_PUBLISHABLE_KEY
+            );
+
+            console.log('Supabase client initialized!');
+            const KEY = 'arghanoon_oms_v1';
+            const seed = {
+                users: [{ id: 1, name: 'مدیر ارکستر', username: 'admin', password: 'arghanoon123', instrument: '', section: 'مدیریت', phone: '', role: 'admin', active: true }, { id: 2, name: 'سپهر جعفری', username: 'sepehr', password: '12345678', instrument: 'ویولن', section: 'گروه زهی', phone: '', role: 'member', active: true }],
+                rehearsals: [{ id: 1, date: new Date(Date.now() + ((5 - new Date().getDay() + 7) % 7 || 7) * 86400000).toISOString().slice(0, 10), start: '08:00', end: '14:00', place: 'آموزشگاه ارغنون', description: 'تمرین هفتگی ارکستر' }],
+                attendance: [], notices: [{ id: 1, title: 'به سامانه ارغنون خوش آمدید', body: 'برنامه تمرین‌ها و اطلاعیه‌های ارکستر از این بخش در دسترس خواهد بود.', date: new Date().toISOString(), audience: 'همه اعضا' }]
+            };
+            let db = load(), current = null, page = 'dashboard';
+            function load() { try { return JSON.parse(localStorage.getItem(KEY)) || structuredClone(seed) } catch (e) { return structuredClone(seed) } }
+            function save() { localStorage.setItem(KEY, JSON.stringify(db)) }
+            function esc(s = '') { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+
+            function fmt(d) {
+                if (!d) return '—';
+
+                const date = new Date(d + 'T00:00:00');
+
+                return new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }).format(date);
+            }
+            function fmtTime(t) {
+                if (!t) return '—';
+                return String(t).slice(0, 5);
+            }
+
+            function toast(s) { let t = document.getElementById('toast'); t.textContent = s; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2400) }
+            function isAdmin() { return current?.role === 'admin' }
+            async function login(email, password) {
+                // ورود کاربر به حساب Supabase
+                const { data: authData, error: authError } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                if (authError) throw authError;
+
+                // دریافت پروفایل کاربر
+                const { data: profile, error: profileError } =
+                    await supabaseClient
+                        .from('profiles')
+                        .select('id, display_name, instrument, role, active')
+                        .eq('id', authData.user.id)
+                        .single();
+
+                if (profileError) {
+                    await supabaseClient.auth.signOut();
+                    throw profileError;
+                }
+
+                // بررسی فعال بودن حساب اعضا
+                if (profile.role === 'member' && !profile.active) {
+                    await supabaseClient.auth.signOut();
+                    throw new Error('ACCOUNT_INACTIVE');
+                }
+
+                return {
+                    id: profile.id,
+                    name: profile.display_name,
+                    instrument: profile.instrument,
+                    role: profile.role,
+                    active: profile.active,
+                    email: authData.user.email
+                };
+            }
+
+            // مدیریت فرم ورود
+            document.getElementById('loginForm').addEventListener('submit', async e => {
+                e.preventDefault();
+
+                const email = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+
+                try {
+                    current = await login(email, password);
+
+                    document.getElementById('login').classList.add('hidden');
+                    document.getElementById('app').classList.remove('hidden');
+
+                    document.getElementById('who').textContent = current.name;
+                    document.getElementById('avatar').textContent = current.name[0];
+
+                    document.getElementById('today').textContent =
+                        new Date().toLocaleDateString('fa-IR', {
+                            weekday: 'long',
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        });
+
+                    document.querySelector('.sidebottom')
+                        .classList.toggle('hidden', !isAdmin());
+
+                    render();
+
+                } catch (error) {
+                    console.error('Login error:', error);
+
+                    if (error.message === 'ACCOUNT_INACTIVE') {
+                        toast('حساب کاربری شما توسط مدیر غیرفعال شده است.');
+                    } else {
+                        toast('ورود ناموفق بود. ایمیل و رمز عبور را بررسی کنید.');
+                    }
+                }
+            });
+            async function restoreSession() {
+                try {
+                    const { data, error } = await supabaseClient.auth.getSession();
+
+                    if (error) throw error;
+
+                    if (!data.session) return;
+
+                    const user = data.session.user;
+
+                    const { data: profile, error: profileError } =
+                        await supabaseClient
+                            .from('profiles')
+                            .select('id, display_name, instrument, role, active')
+                            .eq('id', user.id)
+                            .single();
+
+                    if (profileError || !profile) {
+                        await supabaseClient.auth.signOut();
+                        return;
+                    }
+
+                    if (profile.role === 'member' && !profile.active) {
+                        await supabaseClient.auth.signOut();
+                        toast('حساب کاربری شما غیرفعال شده است.');
+                        return;
+                    }
+
+                    current = {
+                        id: profile.id,
+                        name: profile.display_name,
+                        instrument: profile.instrument,
+                        role: profile.role,
+                        active: profile.active,
+                        email: user.email
+                    };
+
+                    document.getElementById('login').classList.add('hidden');
+                    document.getElementById('app').classList.remove('hidden');
+
+                    document.getElementById('who').textContent = current.name;
+                    document.getElementById('avatar').textContent = current.name[0];
+
+                    document.getElementById('today').textContent =
+                        new Date().toLocaleDateString('fa-IR', {
+                            weekday: 'long',
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        });
+
+
+                    render();
+
+                } catch (error) {
+                    console.error('Session restore error:', error);
+                }
+            }
+
+            async function logout() {
+                const { error } = await supabaseClient.auth.signOut();
+
+                if (error) {
+                    console.error('Logout error:', error);
+                    toast('خروج از حساب ناموفق بود.');
+                    return;
+                }
+
+                current = null;
+
+                document.getElementById('app').classList.add('hidden');
+                document.getElementById('login').classList.remove('hidden');
+                document.getElementById('password').value = '';
+            }
+            document.getElementById('nav').addEventListener('click', e => { let b = e.target.closest('button[data-page]'); if (!b) return; page = b.dataset.page; document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('active', x === b)); render() });
+
+            function applyTableLabels(root = document) {
+                root.querySelectorAll('.tablewrap table').forEach(table => {
+                    const labels = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+                    table.querySelectorAll('tbody tr').forEach(row => {
+                        [...row.cells].forEach((cell, index) => {
+                            if (!cell.hasAttribute('colspan')) cell.dataset.label = labels[index] || '';
+                        });
+                    });
+                });
+            }
+
+            async function render() {
+                let titles = {
+                    dashboard: 'داشبورد',
+                    members: 'مدیریت اعضا',
+                    rehearsals: 'برنامه تمرین‌ها',
+                    attendance: 'حضور و غیاب',
+                    notices: 'اطلاعیه‌ها'
+                };
+
+                document.getElementById('pageTitle').textContent = titles[page];
+
+                let c = document.getElementById('content');
+
+                if (page === 'dashboard') {
+                    await loadAttendanceData();
+                    db.notices = await loadNotices();
+                    c.innerHTML = dashboard();
+                }
+                if (page === 'members') c.innerHTML = await members();
+                if (page === 'rehearsals') c.innerHTML = await rehearsals();
+                if (page === 'attendance') c.innerHTML = await attendance();
+                if (page === 'notices') c.innerHTML = await notices();
+
+                c.querySelectorAll('[data-action]').forEach(b => {
+                    b.addEventListener('click', () =>
+                        action(b.dataset.action, b.dataset.id)
+                    );
+                });
+
+                applyTableLabels(c);
+            }
+            function dashboard() {
+                let upcoming = db.rehearsals.filter(r => r.date >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.date.localeCompare(b.date))[0]; let my = db.attendance.filter(a => a.userId === current.id); let notices = db.notices.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3); return `<div class="grid">
+<div class="card stat"><span class="icon">♙</span><div class="label">اعضای فعال</div><div class="value">${db.users.filter(u => u.role === 'member' && u.active).length}</div></div>
+<div class="card stat"><span class="icon">▣</span><div class="label">جلسات ثبت‌شده</div><div class="value">${db.rehearsals.length}</div></div>
+<div class="card stat"><span class="icon">⚑</span><div class="label">اطلاعیه‌ها</div><div class="value">${db.notices.length}</div></div>
+<div class="card stat"><span class="icon">✓</span><div class="label">سوابق حضور من</div><div class="value">${my.filter(a => a.status === 'present').length}</div></div></div>
+<div class="two"><div><div class="section-title"><h3>تمرین پیش رو</h3><span class="pill gold">برنامه ارکستر</span></div><div class="card">${upcoming ? `<h3 style="margin:0 0 8px">${fmt(upcoming.date)}</h3><p class="muted">${fmtTime(upcoming.start)} تا ${fmtTime(upcoming.end)} · ${esc(upcoming.place)}</p><p>${esc(upcoming.description)}</p>` : '<div class="empty">تمرین آینده‌ای ثبت نشده است.</div>'}</div></div>
+<div><div class="section-title"><h3>آخرین اطلاعیه‌ها</h3></div><div class="card list">${notices.length ? notices.map(n => `<div><b>${esc(n.title)}</b></div>`).join('') : '<div class="empty">اطلاعیه‌ای وجود ندارد.</div>'}</div></div></div>`
+            }
+            async function loadMembers() {
+                const { data, error } = await supabaseClient
+                    .from('profiles')
+                    .select('id, display_name, username, instrument, section, role, active')
+                    .order('display_name');
+
+                if (error) {
+                    console.error('Load members error:', error);
+                    toast('دریافت اعضا ناموفق بود.');
+                    return [];
+                }
+
+                return data;
+            }
+
+            async function loadRehearsals() {
+                const { data, error } = await supabaseClient
+                    .from('rehearsals')
+                    .select('id, title, rehearsal_date, start_time, end_time, place, notes')
+                    .order('rehearsal_date');
+
+                if (error) {
+                    console.error('Load rehearsals error:', error);
+                    toast('دریافت برنامه تمرین‌ها ناموفق بود.');
+                    return [];
+                }
+
+                return data.map(r => ({
+                    id: r.id,
+                    date: r.rehearsal_date,
+                    start: r.start_time || '',
+                    end: r.end_time || '',
+                    place: r.place || '',
+                    description: r.notes || ''
+                }));
+            }
+
+            async function members() {
+                if (!isAdmin()) {
+                    return '<div class="card empty">این بخش فقط برای مدیر سامانه قابل دسترسی است.</div>';
+                }
+
+                const users = await loadMembers();
+
+                db.users = users.map(u => ({
+                    id: u.id,
+                    name: u.display_name,
+                    username: u.username || u.email || '—',
+                    instrument: u.instrument,
+                    section: u.section,
+                    role: u.role,
+                    active: u.active
+                }));
+
+                return `
+        <div class="toolbar">
+            <input id="memberSearch"
+                placeholder="جست‌وجوی نام یا ساز..."
+                oninput="filterMembers()">
+            <button onclick="memberModal()">＋ افزودن عضو</button>
+        </div>
+
+        <div class="tablewrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>نام</th>
+                        <th>نام کاربری</th>
+                        <th>ساز / گروه</th>
+                        <th>نقش</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody id="memberRows">${memberRows()}</tbody>
+            </table>
+        </div>
+               ` ;
+            }
+
+            function memberRows() {
+                return db.users.map(u => `
+        <tr data-search="${esc((u.name + ' ' + (u.instrument || '') + ' ' + (u.section || '')).toLowerCase())}">
+            <td>${esc(u.name)}</td>
+            <td>${esc(u.username || '—')}</td>
+            <td>${esc(u.instrument || '—')} / ${esc(u.section || '—')}</td>
+            <td>${u.role === 'admin' ? 'مدیر' : 'نوازنده'}</td>
+            <td>
+                <span class="pill ${u.active ? '' : 'red'}">
+                    ${u.active ? 'فعال' : 'غیرفعال'}
+                </span>
+            </td>
+            <td>
+                <div class="actions">
+                    <button class="small secondary"
+                        data-action="edit-member"
+                        data-id="${u.id}">
+                        ویرایش
+                    </button>
+
+                    ${u.role === 'member' ? `
+                        <button class="small ${u.active ? 'danger' : 'secondary'}"
+                            data-action="toggle-member-status"
+                            data-id="${u.id}">
+                            ${u.active ? 'غیرفعال‌سازی' : 'فعال‌سازی'}
+                        </button>
+                    ` : ''}
+                </div>
+            </td>
+        </tr>
+    `).join('') || '<tr><td colspan="6" class="empty">عضوی ثبت نشده است.</td></tr>';
+            }
+
+            function filterMembers() { let q = document.getElementById('memberSearch').value.toLowerCase(); document.querySelectorAll('#memberRows tr').forEach(r => r.style.display = r.dataset.search?.includes(q) ? '' : 'none') }
+
+            async function rehearsals() {
+                const arr = await loadRehearsals();
+
+                db.rehearsals = arr;
+
+                return `
+        <div class="toolbar">
+            <span class="muted">جلسات تمرین ارکستر</span>
+            ${isAdmin() ? '<button onclick="rehearsalModal()">＋ ثبت تمرین جدید</button>' : ''}
+        </div>
+
+        <div class="tablewrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>تاریخ</th>
+                        <th>ساعت</th>
+                        <th>محل</th>
+                        <th>توضیحات</th>
+                        ${isAdmin() ? '<th>عملیات</th>' : ''}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${arr.map(r => `
+                        <tr>
+                            <td>${fmt(r.date)}</td>
+                            <td>${fmtTime(r.start)} تا ${fmtTime(r.end)}</td>
+                            <td>${esc(r.place)}</td>
+                            <td>${esc(r.description)}</td>
+
+                            ${isAdmin() ? `
+                                <td>
+                                    <div class="actions">
+                                        <button class="small secondary"
+                                            data-action="edit-rehearsal"
+                                            data-id="${r.id}">
+                                            ویرایش
+                                        </button>
+
+                                        <button class="small danger"
+                                            data-action="delete-rehearsal"
+                                            data-id="${r.id}">
+                                            حذف
+                                        </button>
+                                    </div>
+                                </td>
+                            ` : ''}
+                        </tr>
+                    `).join('') || `
+                        <tr>
+                            <td colspan="5" class="empty">
+                                هنوز تمرینی ثبت نشده است.
+                            </td>
+                        </tr>
+                    `}
+                </tbody>
+            </table>
+        </div>
+    `;
+            }
+            async function loadAttendanceData() {
+                const [rehearsalsResult, membersResult, attendanceResult] =
+                    await Promise.all([
+                        supabaseClient
+                            .from('rehearsals')
+                            .select('id, title, rehearsal_date, start_time, end_time, place, notes')
+                            .order('rehearsal_date', { ascending: false }),
+
+                        supabaseClient
+                            .from('profiles')
+                            .select('id, display_name, instrument, role, active')
+                            .eq('role', 'member')
+                            .eq('active', true)
+                            .order('display_name'),
+
+                        supabaseClient
+                            .from('attendance')
+                            .select('id, rehearsal_id, user_id, status')
+                    ]);
+
+                if (rehearsalsResult.error || membersResult.error || attendanceResult.error) {
+                    console.error(
+                        rehearsalsResult.error,
+                        membersResult.error,
+                        attendanceResult.error
+                    );
+                    toast('دریافت اطلاعات حضور و غیاب ناموفق بود.');
+                    return false;
+                }
+
+                db.rehearsals = rehearsalsResult.data.map(r => ({
+                    id: r.id,
+                    date: r.rehearsal_date,
+                    start: r.start_time || '',
+                    end: r.end_time || '',
+                    place: r.place || '',
+                    description: r.notes || '',
+                    title: r.title
+                }));
+
+                db.users = membersResult.data.map(u => ({
+                    id: u.id,
+                    name: u.display_name,
+                    instrument: u.instrument,
+                    role: u.role,
+                    active: u.active
+                }));
+
+                db.attendance = attendanceResult.data.map(a => ({
+                    id: a.id,
+                    rehearsalId: a.rehearsal_id,
+                    userId: a.user_id,
+                    status: a.status
+                }));
+
+                return true;
+            }
+            async function attendance() {
+                const success = await loadAttendanceData();
+
+                if (!success) {
+                    return '<div class="card empty">بارگذاری اطلاعات حضور و غیاب ناموفق بود.</div>';
+                }
+
+                let sessions = db.rehearsals.slice()
+                    .sort((a, b) => b.date.localeCompare(a.date));
+
+                let selected = sessions[0];
+
+                return `
+        <div class="toolbar">
+            <div class="tabs">
+                ${sessions.map((r, i) => `
+                    <button
+                        class="${i === 0 ? 'active' : ''}"
+                        onclick="showAttendance(${r.id}, this)">
+                        ${fmt(r.date)}
+                    </button>
+                `).join('')}
+            </div>
+
+            ${isAdmin()
+                        ? '<span class="muted">ثبت وضعیت اعضا برای هر جلسه</span>'
+                        : ''}
+        </div>
+
+        <div id="attendanceArea">
+            ${selected
+                        ? attendanceTable(selected.id)
+                        : '<div class="card empty">برای ثبت حضور و غیاب ابتدا یک تمرین ثبت کنید.</div>'}
+        </div>
+    `;
+            }
+            function attendanceTable(id) {
+                let r = db.rehearsals.find(x => x.id === id);
+                if (!r) return '';
+
+                let users = db.users.filter(u =>
+                    u.role === 'member' && (isAdmin() || u.id === current.id)
+                );
+
+                const statusMap = {
+                    present: 'حاضر',
+                    absent: 'غایب',
+                    late: 'با تأخیر',
+                    excused: 'غیبت موجه'
+                };
+
+                return `
+        <div class="card">
+            <h3 style="margin-top:0">
+                ${fmt(r.date)}
+                <small class="muted">· ${esc(r.start)}</small>
+            </h3>
+
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نوازنده</th>
+                            <th>ساز</th>
+                            <th>وضعیت حضور</th>
+                            ${isAdmin() ? '<th>ذخیره</th>' : ''}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${users.map(u => {
+                    let a = db.attendance.find(
+                        x => x.userId === u.id &&
+                            x.rehearsalId === id
+                    );
+
+                    let status = statusMap[a?.status] || 'ثبت‌نشده';
+
+                    return `
+                                <tr>
+                                    <td>${esc(u.name)}</td>
+                                    <td>${esc(u.instrument || '—')}</td>
+
+                                    <td>
+                                        ${isAdmin()
+                            ? `<select id="att-${u.id}">
+                                                ${['ثبت‌نشده', 'حاضر', 'غایب', 'با تأخیر', 'غیبت موجه']
+                                .map(s => `<option ${status === s ? 'selected' : ''}>${s}</option>`)
+                                .join('')}
+                                               </select>`
+                            : `<span class="pill">${esc(status)}</span>`
+                        }
+                                    </td>
+
+                                    ${isAdmin()
+                            ? `<td>
+                                            <button class="small"
+                                                onclick="saveAttendance(${id},'${u.id}')">
+                                                ثبت
+                                            </button>
+                                           </td>`
+                            : ''
+                        }
+                                </tr>
+                            `;
+                }).join('')}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    `;
+            }
+            function showAttendance(id, btn) { document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active')); btn.classList.add('active'); document.getElementById('attendanceArea').innerHTML = attendanceTable(id); applyTableLabels(document.getElementById('attendanceArea')) }
+            async function saveAttendance(rid, uid) {
+                if (!isAdmin()) {
+                    toast('فقط مدیر اجازه ثبت حضور و غیاب را دارد.');
+                    return;
+                }
+
+                const status = document.getElementById('att-' + uid).value;
+
+                const statusMap = {
+                    'حاضر': 'present',
+                    'غایب': 'absent',
+                    'با تأخیر': 'late',
+                    'غیبت موجه': 'excused'
+                };
+
+                // اگر وضعیت ثبت‌نشده باشد، رکورد قبلی حذف می‌شود
+                if (status === 'ثبت‌نشده') {
+                    const { error } = await supabaseClient
+                        .from('attendance')
+                        .delete()
+                        .eq('rehearsal_id', Number(rid))
+                        .eq('user_id', uid);
+
+                    if (error) {
+                        console.error(error);
+                        toast('حذف وضعیت ناموفق بود.');
+                        return;
+                    }
+
+                    db.attendance = db.attendance.filter(
+                        a => !(a.rehearsalId === Number(rid) && a.userId === uid)
+                    );
+
+                    toast('وضعیت حضور پاک شد.');
+                    return;
+                }
+
+                const { data, error } = await supabaseClient
+                    .from('attendance')
+                    .upsert({
+                        rehearsal_id: Number(rid),
+                        user_id: uid,
+                        status: statusMap[status]
+                    }, {
+                        onConflict: 'rehearsal_id,user_id'
+                    })
+                    .select()
+                    .single();
+
+                if (error) {
+                    console.error(error);
+                    toast('ثبت وضعیت ناموفق بود.');
+                    return;
+                }
+
+                const existing = db.attendance.find(
+                    a => a.rehearsalId === Number(rid) && a.userId === uid
+                );
+
+                if (existing) {
+                    existing.status = status;
+                } else {
+                    db.attendance.push({
+                        id: data.id,
+                        rehearsalId: Number(rid),
+                        userId: uid,
+                        status: status
+                    });
+                }
+
+                toast('وضعیت حضور با موفقیت ثبت شد.');
+            }
+            async function loadNotices() {
+                const { data, error } = await supabaseClient
+                    .from('announcements')
+                    .select('id, title, content, audience, created_at')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    console.error('Load notices error:', error);
+                    toast('دریافت اطلاعیه‌ها ناموفق بود.');
+                    return [];
+                }
+
+                return data.map(n => ({
+                    id: n.id,
+                    title: n.title,
+                    body: n.content,
+                    audience: n.audience,
+                    date: n.created_at
+                }));
+            }
+            async function notices() {
+                const arr = await loadNotices();
+                db.notices = arr;
+
+                return `${isAdmin()
+                    ? '<div class="toolbar"><span class="muted">اطلاعیه‌های ارکستر</span><button onclick="noticeModal()">＋ انتشار اطلاعیه</button></div>'
+                    : '<div class="section-title"><h3>اطلاعیه‌های ارکستر</h3></div>'
+                    }
+    <div class="list">
+        ${arr.map(n => `
+            <div class="card notice">
+                <div class="item" style="padding-top:0">
+                    <b>${esc(n.title)}</b>
+                    <small>${fmt(n.date.slice(0, 10))} · ${esc(n.audience)}</small>
+                    ${isAdmin() ? `
+    <div class="actions">
+        <button class="small secondary"
+            data-action="edit-notice"
+            data-id="${n.id}">ویرایش</button>
+
+        <button class="small danger"
+            data-action="delete-notice"
+            data-id="${n.id}">حذف</button>
+    </div>
+` : ''}
+                </div>
+                <p>${esc(n.body)}</p>
+            </div>
+        `).join('') || '<div class="card empty">اطلاعیه‌ای منتشر نشده است.</div>'}
+    </div>`;
+            }
+            function modal(title, body, submit) { document.getElementById('modalRoot').innerHTML = `<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>${title}</h3>${body}<div class="modal-actions"><button class="secondary" onclick="closeModal()">انصراف</button><button id="modalSave">${submit || 'ذخیره'}</button></div></div></div>` }
+            function closeModal() { document.getElementById('modalRoot').innerHTML = '' }
+
+            async function memberModal(id) {
+
+                let member = null;
+
+                // اگر شناسه وجود داشته باشد، اطلاعات عضو را دریافت می‌کنیم
+                if (id) {
+                    const { data, error } = await supabaseClient
+                        .from('profiles')
+                        .select('id, display_name, instrument, section, phone, role')
+                        .eq('id', id)
+                        .single();
+
+                    if (error) {
+                        console.error(error);
+                        toast('دریافت اطلاعات عضو ناموفق بود.');
+                        return;
+                    }
+
+                    member = data;
+
+                    if (member.role !== 'member') {
+                        toast('ویرایش حساب مدیر از این بخش امکان‌پذیر نیست.');
+                        return;
+                    }
+                }
+
+                modal(
+                    member ? 'ویرایش اطلاعات عضو' : 'افزودن عضو جدید',
+                    `
+        <form id="memberForm" class="formgrid">
+
+            <div class="full">
+                <label>نام و نام خانوادگی</label>
+                <input name="name" required
+                    value="${member ? esc(member.display_name) : ''}">
+            </div>
+
+            <div>
+                <label>ساز</label>
+                <input name="instrument"
+                    value="${member ? esc(member.instrument || '') : ''}">
+            </div>
+
+            <div>
+                <label>گروه سازی</label>
+                <input name="section"
+                    value="${member ? esc(member.section || '') : ''}">
+            </div>
+
+            <div class="full">
+                <label>شماره تماس</label>
+                <input name="phone"
+                    value="${member ? esc(member.phone || '') : ''}">
+            </div>
+
+            ${member ? '' : `
+                <div class="full">
+                    <label>ایمیل</label>
+                    <input name="email" type="email" required>
+                </div>
+
+                <div class="full">
+                    <label>رمز عبور اولیه</label>
+                    <input name="password" type="password"
+                        minlength="8" required>
+                </div>
+                `
+                    }
+
+        </form>
+        `,
+                    member ? 'ذخیره تغییرات' : 'ساخت حساب عضو'
+                );
+
+                document.getElementById('modalSave').onclick = async () => {
+
+                    const form = document.getElementById('memberForm');
+
+                    if (!form.reportValidity()) return;
+
+                    const d = Object.fromEntries(new FormData(form));
+
+                    const saveButton = document.getElementById('modalSave');
+
+                    saveButton.disabled = true;
+                    saveButton.textContent = 'در حال ذخیره...';
+
+                    try {
+
+                        if (member) {
+
+                            const { data, error } =
+                                await supabaseClient.functions.invoke(
+                                    'update-member',
+                                    {
+                                        body: {
+                                            id: member.id,
+                                            ...d
+                                        }
+                                    }
+                                );
+
+                            if (error) throw error;
+                            if (data?.error) throw new Error(data.error);
+                            if (!data?.success) throw new Error('ویرایش ناموفق بود.');
+
+                            closeModal();
+                            await render();
+                            toast('اطلاعات عضو با موفقیت ویرایش شد.');
+
+                        } else {
+
+                            const { data, error } =
+                                await supabaseClient.functions.invoke(
+                                    'create-member',
+                                    { body: d }
+                                );
+
+                            if (error) throw error;
+                            if (data?.error) throw new Error(data.error);
+                            if (!data?.success) throw new Error('ساخت حساب ناموفق بود.');
+
+                            closeModal();
+                            await render();
+                            toast('حساب عضو با موفقیت ساخته شد.');
+                        }
+
+                    } catch (error) {
+
+                        console.error('Member save error:', error);
+
+                        toast(error.message || 'ذخیره اطلاعات ناموفق بود.');
+
+                        saveButton.disabled = false;
+                        saveButton.textContent =
+                            member ? 'ذخیره تغییرات' : 'ساخت حساب عضو';
+                    }
+                };
+            }
+            function formatTimeInput(input) {
+                let value = input.value.replace(/\D/g, '').slice(0, 4);
+
+                if (value.length > 2) {
+                    value = value.slice(0, 2) + ':' + value.slice(2);
+                }
+
+                input.value = value;
+            }
+            async function rehearsalModal(id) {
+                let r = db.rehearsals.find(x => x.id === Number(id)) || {};
+
+                modal(
+                    id ? 'ویرایش تمرین' : 'ثبت تمرین جدید',
+                    `<form id="rForm" class="formgrid">
+            <div>
+                <label>تاریخ تمرین</label>
+                <input type="text" id="rDatePicker" placeholder="انتخاب تاریخ شمسی" required readonly>
+                <input type="hidden" name="date" id="rDateGregorian">
+            </div>
+            <div>
+                <label>محل تمرین</label>
+                <input name="place" required value="${esc(r.place || 'آموزشگاه ارغنون')}">
+            </div>
+            <div>
+                <label>ساعت شروع</label>
+                <input name="start" type="text" inputmode="numeric"
+    maxlength="5" placeholder="مثلاً 08:30"
+    required pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+    oninput="formatTimeInput(this)"
+    value="${(r.start || '').slice(0, 5) || '08:00'}">
+            </div>
+            <div>
+                <label>ساعت پایان</label>
+                <input name="end" type="text" inputmode="numeric"
+    maxlength="5" placeholder="مثلاً 14:00"
+    required pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+    oninput="formatTimeInput(this)"
+    value="${(r.end || '').slice(0, 5) || '14:00'}">
+            </div>
+            <div class="full">
+                <label>توضیحات</label>
+                <textarea name="description">${esc(r.description || '')}</textarea>
+            </div>
+        </form>`,
+                    'ذخیره تمرین'
+                );
+
+                const datePicker = $('#rDatePicker').pDatepicker({
+                    format: 'YYYY/MM/DD',
+                    initialValue: false,
+                    autoClose: true,
+                    calendar: {
+                        persian: {
+                            locale: 'fa'
+                        }
+                    },
+                    onSelect: function (unixDate) {
+                        const gregorianDate = new persianDate(unixDate)
+                            .toCalendar('gregorian')
+                            .toLocale('en')
+                            .format('YYYY-MM-DD');
+
+                        document.getElementById('rDateGregorian').value = gregorianDate;
+                    }
+                });
+
+                if (r.date) {
+                    datePicker.setDate(
+                        new Date(r.date + 'T00:00:00').getTime()
+                    );
+
+                    document.getElementById('rDateGregorian').value = r.date;
+                }
+
+                document.getElementById('modalSave').onclick = async () => {
+                    let f = document.getElementById('rForm');
+
+                    if (!f.reportValidity()) return;
+
+                    let d = Object.fromEntries(new FormData(f));
+
+                    if (!d.date) {
+                        toast('لطفاً تاریخ تمرین را انتخاب کنید.');
+                        return;
+                    }
+                    if (d.end <= d.start) {
+                        toast('ساعت پایان باید بعد از ساعت شروع باشد.');
+                        return;
+                    }
+
+                    const rehearsalData = {
+                        title: 'تمرین ارکستر',
+                        rehearsal_date: d.date,
+                        start_time: d.start || null,
+                        end_time: d.end || null,
+                        place: d.place,
+                        notes: d.description || ''
+                    };
+
+                    let result;
+
+                    if (id) {
+                        result = await supabaseClient
+                            .from('rehearsals')
+                            .update(rehearsalData)
+                            .eq('id', Number(id));
+                    } else {
+                        result = await supabaseClient
+                            .from('rehearsals')
+                            .insert(rehearsalData);
+                    }
+
+                    if (result.error) {
+                        console.error('Save rehearsal error:', result.error);
+                        toast('ذخیره تمرین ناموفق بود.');
+                        return;
+                    }
+
+                    closeModal();
+                    await render();
+                    toast('برنامه تمرین با موفقیت ذخیره شد.');
+                };
+            }
+
+
+            async function noticeModal(id) {
+
+                if (!isAdmin()) {
+                    toast('فقط مدیر اجازه مدیریت اطلاعیه را دارد.');
+                    return;
+                }
+
+                let notice = {};
+
+                if (id) {
+                    const { data, error } = await supabaseClient
+                        .from('announcements')
+                        .select('id, title, content, audience')
+                        .eq('id', Number(id))
+                        .single();
+
+                    if (error || !data) {
+                        console.error('Load notice error:', error);
+                        toast('دریافت اطلاعیه ناموفق بود.');
+                        return;
+                    }
+
+                    notice = {
+                        id: data.id,
+                        title: data.title,
+                        body: data.content,
+                        audience: data.audience
+                    };
+                }
+
+                modal(
+                    id ? 'ویرایش اطلاعیه' : 'انتشار اطلاعیه',
+                    `<form id="nForm">
+            <label>عنوان اطلاعیه</label>
+            <input name="title" required value="${esc(notice.title || '')}">
+
+            <label>متن اطلاعیه</label>
+            <textarea name="body" required>${esc(notice.body || '')}</textarea>
+
+            <label>مخاطبان</label>
+            <select name="audience">
+                <option ${notice.audience === 'همه اعضا' || !notice.audience ? 'selected' : ''}>همه اعضا</option>
+                ${[...new Set(
+                        db.users
+                            .filter(u => u.role === 'member')
+                            .map(u => u.section)
+                            .filter(Boolean)
+                    )].map(s => `
+                    <option ${notice.audience === s ? 'selected' : ''}>${esc(s)}</option>
+                `).join('')}
+            </select>
+        </form>`,
+                    id ? 'ذخیره تغییرات' : 'انتشار'
+                );
+
+                document.getElementById('modalSave').onclick = async () => {
+
+                    const f = document.getElementById('nForm');
+
+                    if (!f.reportValidity()) return;
+
+                    const d = Object.fromEntries(new FormData(f));
+
+                    let result;
+
+                    if (id) {
+                        result = await supabaseClient
+                            .from('announcements')
+                            .update({
+                                title: d.title,
+                                content: d.body,
+                                audience: d.audience
+                            })
+                            .eq('id', Number(id));
+                    } else {
+                        const { data: { user } } = await supabaseClient.auth.getUser();
+
+                        result = await supabaseClient
+                            .from('announcements')
+                            .insert({
+                                title: d.title,
+                                content: d.body,
+                                audience: d.audience,
+                                created_by: user.id
+                            });
+                    }
+
+                    if (result.error) {
+                        console.error('Save notice error:', result.error);
+                        toast('ذخیره اطلاعیه ناموفق بود.');
+                        return;
+                    }
+
+                    closeModal();
+                    await render();
+
+                    toast(id
+                        ? 'اطلاعیه با موفقیت ویرایش شد.'
+                        : 'اطلاعیه با موفقیت منتشر شد.'
+                    );
+                };
+            }
+
+
+            async function action(a, id) {
+
+                // ویرایش عضو
+                if (a === 'edit-member') {
+                    memberModal(String(id));
+                    return;
+                }
+
+                // فعال یا غیرفعال کردن عضو
+                if (a === 'toggle-member-status') {
+
+                    const member = db.users.find(x => x.id === id);
+
+                    if (!member) {
+                        toast('عضو موردنظر پیدا نشد.');
+                        return;
+                    }
+
+                    const newStatus = !member.active;
+
+                    const message = newStatus
+                        ? 'عضویت این فرد دوباره فعال شود؟'
+                        : 'عضویت این فرد غیرفعال شود؟';
+
+                    if (!confirm(message)) return;
+
+                    try {
+                        const { data, error } =
+                            await supabaseClient.functions.invoke(
+                                'set-member-status',
+                                {
+                                    body: {
+                                        id: String(id),
+                                        active: newStatus
+                                    }
+                                }
+                            );
+
+                        if (error) throw error;
+                        if (data?.error) throw new Error(data.error);
+                        if (!data?.success) throw new Error('تغییر وضعیت ناموفق بود.');
+
+                        await render();
+
+                        toast(newStatus
+                            ? 'عضویت با موفقیت فعال شد.'
+                            : 'عضویت با موفقیت غیرفعال شد.'
+                        );
+
+                    } catch (error) {
+                        console.error('Member status error:', error);
+                        toast(error.message || 'تغییر وضعیت ناموفق بود.');
+                    }
+
+                    return;
+                }
+
+                // عملیات تمرین‌ها و اطلاعیه‌ها
+                let n = Number(id);
+
+                if (a === 'edit-rehearsal') rehearsalModal(n);
+
+                if (a === 'edit-notice') {
+                    noticeModal(String(id));
+                    return;
+                }
+
+                if (a === 'delete-rehearsal') {
+
+                    if (!isAdmin()) {
+                        toast('فقط مدیر اجازه حذف تمرین را دارد.');
+                        return;
+                    }
+
+                    if (!confirm('تمرین حذف شود؟ سوابق حضور آن نیز حذف می‌شود.')) {
+                        return;
+                    }
+
+                    const { error } = await supabaseClient
+                        .from('rehearsals')
+                        .delete()
+                        .eq('id', n);
+
+                    if (error) {
+                        console.error('Delete rehearsal error:', error);
+                        toast('حذف تمرین ناموفق بود.');
+                        return;
+                    }
+
+                    await render();
+                    toast('تمرین با موفقیت حذف شد.');
+                }
+
+                if (a === 'delete-notice') {
+
+                    if (!isAdmin()) {
+                        toast('فقط مدیر اجازه حذف اطلاعیه را دارد.');
+                        return;
+                    }
+
+                    if (!confirm('این اطلاعیه حذف شود؟')) {
+                        return;
+                    }
+
+                    const { error } = await supabaseClient
+                        .from('announcements')
+                        .delete()
+                        .eq('id', n);
+
+                    if (error) {
+                        console.error('Delete notice error:', error);
+                        toast('حذف اطلاعیه ناموفق بود.');
+                        return;
+                    }
+
+                    await render();
+                    toast('اطلاعیه با موفقیت حذف شد.');
+                }
+            }
+            restoreSession();
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+
+</body>
+
+</html>
